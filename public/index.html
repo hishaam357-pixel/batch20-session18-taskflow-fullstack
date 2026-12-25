@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — Full-Stack Task Manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- AUTH VIEW -->
+<div id="authView" class="auth-wrap hidden">
+  <div class="auth-card">
+    <h1>✅ TaskFlow</h1>
+    <p class="muted">Full-stack task manager — your tasks are stored in a real
+    SQLite database and only you can see them.</p>
+    <div class="tabs">
+      <button id="tabLogin" class="tab active" type="button">Log in</button>
+      <button id="tabRegister" class="tab" type="button">Register</button>
+    </div>
+    <div id="authError" class="error hidden"></div>
+    <form id="authForm">
+      <label id="nameLabel" class="hidden">Your name
+        <input id="authName" type="text" autocomplete="name" placeholder="e.g. Hishaam">
+      </label>
+      <label>Email
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <label>Password
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+      </label>
+      <button class="btn primary big" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <div class="demo-box">
+      <b>Demo account</b><br>
+      Email: <code>demo@taskflow.local</code><br>
+      Password: <code>Demo1234</code><br>
+      <button class="btn small" id="demoBtn" type="button">Fill demo login</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP VIEW -->
+<div id="appView" class="page hidden">
+  <header class="topbar">
+    <div>
+      <h1>✅ TaskFlow</h1>
+      <p class="muted" id="welcome"></p>
+    </div>
+    <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+  </header>
+
+  <div id="notice" class="notice hidden"></div>
+
+  <section class="cards">
+    <div class="card"><span>All tasks</span><strong id="statAll">0</strong></div>
+    <div class="card"><span>Pending</span><strong id="statPending">0</strong></div>
+    <div class="card"><span>In progress</span><strong id="statProgress">0</strong></div>
+    <div class="card green"><span>Done</span><strong id="statDone">0</strong></div>
+  </section>
+
+  <main class="layout">
+    <form class="panel" id="taskForm">
+      <h2 id="formTitle">➕ New task</h2>
+      <div id="formError" class="error hidden"></div>
+      <label>Title *
+        <input id="fTitle" type="text" maxlength="120" placeholder="What needs to be done?">
+      </label>
+      <label>Notes
+        <textarea id="fNotes" rows="3" placeholder="Extra details (optional)"></textarea>
+      </label>
+      <div class="two">
+        <label>Priority
+          <select id="fPriority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+        </label>
+        <label>Status
+          <select id="fStatus"><option>Pending</option><option>In Progress</option><option>Done</option></select>
+        </label>
+      </div>
+      <label>Due date
+        <input id="fDue" type="date">
+      </label>
+      <button class="btn primary big" type="submit" id="saveBtn">Add task</button>
+      <button class="btn ghost big hidden" type="button" id="cancelEditBtn">Cancel editing</button>
+    </form>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="🔍 Search tasks…">
+        <select id="filterStatus" aria-label="Filter by status">
+          <option>All</option><option>Pending</option><option>In Progress</option><option>Done</option>
+        </select>
+        <select id="filterPriority" aria-label="Filter by priority">
+          <option>All</option><option>Low</option><option>Medium</option><option>High</option>
+        </select>
+      </div>
+      <div id="taskList" class="rows"></div>
+      <p class="muted foot">Tasks are saved in the SQLite database on the server — refresh the page and they stay.</p>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

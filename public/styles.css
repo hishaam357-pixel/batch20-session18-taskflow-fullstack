@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#eef0fb;color:#1e2340}
+.hidden{display:none!important}
+.muted{color:#6b7194}
+.btn{border:1px solid #c9cdea;background:#fff;color:#1e2340;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.btn.ghost{background:transparent}
+.btn.big{width:100%;padding:13px;font-size:16px;margin-top:8px}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn.green-btn{background:#dcfce7;border-color:#86efac;color:#166534}
+.btn.danger{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.error{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:10px 13px;border-radius:10px;margin-bottom:14px;font-weight:700}
+.notice{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:11px 16px;margin-bottom:16px;font-weight:700}
+label{display:block;font-weight:700;font-size:13.5px;margin-bottom:13px;color:#3d4266}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid #c9cdea;border-radius:10px;font-size:15px;background:#fbfbff;color:#1e2340;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #a5b4fc;border-color:#4f46e5}
+.auth-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at top,#c7d2fe,#eef0fb 65%)}
+.auth-card{background:#fff;border-radius:20px;padding:32px 30px;width:100%;max-width:430px;box-shadow:0 18px 45px rgba(49,46,129,.22)}
+.auth-card h1{margin:0 0 8px;font-size:32px}
+.tabs{display:flex;background:#e6e8fa;border-radius:12px;padding:4px;margin:20px 0}
+.tab{flex:1;border:none;background:transparent;padding:10px;border-radius:9px;font-weight:800;cursor:pointer;font-size:15px;color:#565d8f}
+.tab.active{background:#4f46e5;color:#fff}
+.demo-box{margin-top:20px;background:#f5f6ff;border:1px dashed #a5b4fc;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.6}
+.demo-box .btn{margin-top:8px}
+code{background:#e6e8fa;padding:1px 6px;border-radius:5px}
+.page{max-width:1140px;margin:0 auto;padding:22px 16px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.topbar h1{margin:0;font-size:30px}
+.topbar p{margin:4px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:#fff;border-radius:16px;padding:17px;box-shadow:0 4px 16px rgba(40,40,90,.08)}
+.card span{color:#6b7194;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;display:block}
+.card strong{font-size:29px}
+.card.green strong{color:#059669}
+.layout{display:grid;grid-template-columns:370px 1fr;gap:18px;align-items:start}
+.panel{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(40,40,90,.08)}
+.panel h2{margin:0 0 16px;font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toolbar{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.toolbar input,.toolbar select{margin-top:0}
+.rows{display:flex;flex-direction:column;gap:11px}
+.row{display:flex;align-items:center;gap:12px;border:1px solid #e2e4f5;border-radius:14px;padding:13px 15px;flex-wrap:wrap}
+.row:hover{border-color:#a5b4fc}
+.row.done .row-main b{text-decoration:line-through;color:#8a90b5}
+.row-main{flex:1;min-width:180px}
+.row-main small{display:block;color:#6b7194;margin-top:3px}
+.badge{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900;white-space:nowrap}
+.pri-high{background:#fee2e2;color:#991b1b}.pri-medium{background:#fef3c7;color:#92400e}.pri-low{background:#e0e7ff;color:#3730a3}
+.st-pending{background:#fee2e2;color:#991b1b}.st-in-progress{background:#fef3c7;color:#92400e}.st-done{background:#dcfce7;color:#166534}
+.row-actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{text-align:center;color:#6b7194;padding:32px 10px}
+.foot{font-size:13px;margin:16px 2px 0}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+@media(max-width:540px){.cards{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
